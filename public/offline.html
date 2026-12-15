@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1320">
+<title>You're Offline | Von Cedric P. Miranda</title>
+<style>
+  :root {
+    --bg: #0e1320;
+    --shadow-dark: #070a12;
+    --shadow-light: #171f33;
+    --blue: #3b82f6;
+    --blue-soft: #60a5fa;
+    --cyan: #38bdf8;
+    --text: #dbe6ff;
+    --muted: #7d8bb0;
+    --radius: 28px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Raised card */
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 36px 36px;
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #11172a, #0c111e);
+    box-shadow: 14px 14px 30px var(--shadow-dark),
+               -14px -14px 30px var(--shadow-light);
+    text-align: center;
+  }
+
+  /* Pressed-in circle holding the icon */
+  .icon-well {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0b101c, #10172a);
+    box-shadow: inset 8px 8px 16px var(--shadow-dark),
+                inset -8px -8px 16px var(--shadow-light);
+  }
+
+  .icon-well svg {
+    width: 62px;
+    height: 62px;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, .55));
+  }
+
+  .wifi-arc { stroke: var(--cyan); animation: pulse 2.4s ease-in-out infinite; }
+  .wifi-arc:nth-of-type(2) { animation-delay: .25s; }
+  .wifi-arc:nth-of-type(3) { animation-delay: .5s; }
+  .wifi-dot { fill: var(--blue-soft); }
+  .slash { stroke: #f87171; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: .25; }
+    50%      { opacity: 1; }
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    letter-spacing: .3px;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: var(--blue-soft); }
+
+  p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: .97rem;
+    margin-bottom: 26px;
+  }
+
+  /* Status pill (pressed in) */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    margin-bottom: 28px;
+    border-radius: 999px;
+    font-size: .82rem;
+    color: var(--muted);
+    background: #0b101c;
+    box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+  }
+
+  .status i {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: #f87171;
+    box-shadow: 0 0 8px #f87171;
+    transition: background .3s, box-shadow .3s;
+  }
+
+  .status.online i {
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+  }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: .92rem;
+    color: var(--blue-soft);
+    padding: 14px 28px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #11172a, #0c111e);
+    box-shadow: 6px 6px 14px var(--shadow-dark),
+               -6px -6px 14px var(--shadow-light);
+    transition: box-shadow .2s, color .2s, transform .1s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn:hover { color: var(--cyan); }
+
+  .btn:active,
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: inset 5px 5px 10px var(--shadow-dark),
+                inset -5px -5px 10px var(--shadow-light);
+    transform: scale(.98);
+  }
+
+  .btn.primary {
+    color: #fff;
+    background: linear-gradient(145deg, #3b82f6, #2563eb);
+    box-shadow: 6px 6px 14px var(--shadow-dark),
+               -6px -6px 14px var(--shadow-light),
+                0 0 18px rgba(59, 130, 246, .35);
+  }
+
+  .btn.primary:active {
+    box-shadow: inset 4px 4px 10px rgba(0,0,0,.45),
+                inset -3px -3px 8px rgba(96,165,250,.35);
+  }
+
+  footer {
+    margin-top: 30px;
+    font-size: .78rem;
+    color: #55627f;
+  }
+
+  footer b { color: var(--blue-soft); font-weight: 600; }
+
+  @media (max-width: 420px) {
+    .card { padding: 36px 22px 28px; }
+    h1 { font-size: 1.45rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wifi-arc { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="icon-well" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke-width="4.5" stroke-linecap="round">
+        <path class="wifi-arc" d="M6 24c14-12 38-12 52 0"/>
+        <path class="wifi-arc" d="M15 33c9-8 25-8 34 0"/>
+        <path class="wifi-arc" d="M24 42c5-4 11-4 16 0"/>
+        <circle class="wifi-dot" cx="32" cy="51" r="3.5" stroke="none"/>
+        <path class="slash" d="M10 8l44 48"/>
+      </svg>
+    </div>
+
+    <h1>You're <span>offline</span></h1>
+    <p>
+      Looks like your connection dropped. My portfolio needs the internet to
+      load fresh content. Check your network and try again, or head back to a
+      page you've already visited.
+    </p>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+      <i></i><span id="statusText">No internet connection</span>
+    </div>
+
+    <footer>Portfolio of <b>Von Cedric P. Miranda</b></footer>
+  </main>
+
+<script>
+  var statusEl = document.getElementById('status');
+  var textEl = document.getElementById('statusText');
+  var retryBtn = document.getElementById('retry');
+
+  function setStatus(online) {
+    statusEl.classList.toggle('online', online);
+    textEl.textContent = online ? 'Back online, reloading…' : 'No internet connection';
+  }
+ 
+  function check() {
+    if (navigator.onLine) {
+      setStatus(true);
+      setTimeout(function () { location.reload(); }, 700);
+    } else {
+      setStatus(false);
+    }
+  }
+
+  retryBtn.addEventListener('click', function () {
+    retryBtn.textContent = 'Checking…';
+    setTimeout(function () {
+      retryBtn.textContent = 'Try Again';
+      check();
+    }, 500);
+  });
+
+  window.addEventListener('online', check);
+  window.addEventListener('offline', function () { setStatus(false); });
+  setStatus(navigator.onLine);
+</script>
+</body>
+</html>
