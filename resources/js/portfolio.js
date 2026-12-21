@@ -1,3 +1,9 @@
+const copyrightYear = document.querySelector('#copyright-year');
+
+if (copyrightYear) {
+    copyrightYear.textContent = String(new Date().getFullYear());
+}
+
 const categories = {
     all: 'All projects',
     web: 'Websites and portals',

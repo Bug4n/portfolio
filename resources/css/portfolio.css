@@ -214,6 +214,13 @@ dialog::backdrop{background:rgba(8,9,12,.72)}
 .viewer{padding:1.4rem;display:flex;flex-direction:column;gap:1.1rem}
 .big{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--well);box-shadow:var(--down)}
 .big img,.big video{width:100%;height:100%;object-fit:contain;display:block}
+.big img{cursor:zoom-in}
+.image-expanded{width:min(70rem,calc(100% - 24px))}
+.image-expanded .dlg{grid-template-columns:minmax(0,1fr)}
+.image-expanded .info{display:none}
+.image-expanded .big{aspect-ratio:16/9;max-height:65vh}
+.image-expanded .big img{cursor:zoom-out}
+.viewer-toggle{align-self:flex-start;min-height:42px;padding:.45rem 1rem;font-size:.9rem}
 .mnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);box-shadow:var(--up-sm);cursor:pointer;font:600 1.1rem var(--body);z-index:3}
 .mnav:hover{color:var(--accent-text);box-shadow:var(--down-sm)}
 .mnav.prev{left:10px}.mnav.next{right:10px}

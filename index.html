@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Von Cedric P. Miranda | Web Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="/resources/css/portfolio.css">
+<script type="module" src="/resources/js/portfolio.js"></script><style>
+#dStage img{cursor:zoom-in}
+#dlg.image-expanded{width:min(70rem,calc(100% - 24px))}
+#dlg.image-expanded .dlg{grid-template-columns:minmax(0,1fr)}
+#dlg.image-expanded .info{display:none}
+#dlg.image-expanded .big{aspect-ratio:16/9;max-height:65vh}
+#dlg.image-expanded .big img{cursor:zoom-out}
+</style>
+
+</head>
+<body>
+<style>
+        html.page-loading {
+            overflow: hidden;
+        }
+
+        .page-skeleton {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background: var(--bg, #1C1F26);
+            opacity: 1;
+            transition: opacity .3s ease;
+        }
+
+        .page-skeleton.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .skeleton-layout {
+            width: min(70rem, calc(100% - 32px));
+            margin-inline: auto;
+            padding-top: 1rem;
+        }
+
+        .skeleton-shape {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--line, #2D323D);
+        }
+
+        .skeleton-shape::after {
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .12), transparent);
+            animation: skeleton-shimmer 1.35s ease-in-out infinite;
+            content: "";
+        }
+
+        @keyframes skeleton-shimmer {
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        .skeleton-topbar {
+            display: flex;
+            height: 60px;
+            align-items: center;
+            gap: .8rem;
+            margin-bottom: clamp(2rem, 4vw, 4rem);
+            padding: .45rem .8rem;
+            border-radius: 999px;
+            background: var(--well, #181B21);
+        }
+
+        .skeleton-mark {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            border-radius: 14px;
+        }
+
+        .skeleton-brand-copy {
+            display: grid;
+            width: 116px;
+            gap: .35rem;
+        }
+
+        .skeleton-name {
+            width: 90px;
+            height: 12px;
+        }
+
+        .skeleton-role {
+            width: 58px;
+            height: 8px;
+            border-radius: 8px;
+        }
+
+        .skeleton-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+        }
+
+        .skeleton-nav-item {
+            width: 66px;
+            height: 12px;
+            border-radius: 8px;
+        }
+
+        .skeleton-nav-item:last-child {
+            width: 94px;
+            height: 34px;
+            border-radius: 999px;
+        }
+
+        .skeleton-hero {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: var(--s4, 2.5rem);
+        }
+
+        .skeleton-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .skeleton-kicker {
+            width: 96px;
+            height: 14px;
+            border-radius: 8px;
+        }
+
+        .skeleton-heading {
+            width: min(100%, 520px);
+            height: clamp(58px, 8vw, 96px);
+            border-radius: 16px;
+        }
+
+        .skeleton-line {
+            width: min(100%, 440px);
+            height: 14px;
+            border-radius: 8px;
+        }
+
+        .skeleton-line.short {
+            width: min(76%, 340px);
+        }
+
+        .skeleton-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: .3rem;
+        }
+
+        .skeleton-action {
+            width: 142px;
+            height: 48px;
+            border-radius: 14px;
+        }
+
+        .skeleton-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: .4rem;
+        }
+
+        .skeleton-chip {
+            width: 116px;
+            height: 32px;
+            border-radius: 10px;
+        }
+
+        .skeleton-chip:nth-child(2) {
+            width: 124px;
+        }
+
+        .skeleton-chip:nth-child(3) {
+            width: 136px;
+        }
+
+        .skeleton-photo {
+            width: min(100%, 320px);
+            aspect-ratio: 4 / 5;
+            justify-self: center;
+            border-radius: 30px;
+        }
+
+        .skeleton-section {
+            margin-top: clamp(2.5rem, 5vw, 4.5rem);
+        }
+
+        .skeleton-section-heading {
+            display: grid;
+            gap: .7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skeleton-title {
+            width: 230px;
+            height: 28px;
+        }
+
+        .skeleton-subtitle {
+            width: min(100%, 460px);
+            height: 13px;
+            border-radius: 8px;
+        }
+
+        .skeleton-projects {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skeleton-project {
+            padding: .7rem;
+            border: 1px solid var(--line, #2D323D);
+            border-radius: 24px;
+            background: var(--bg, #1C1F26);
+        }
+
+        .skeleton-project-image {
+            aspect-ratio: 16 / 10;
+            border-radius: 17px;
+        }
+
+        .skeleton-project-lines {
+            display: grid;
+            gap: .7rem;
+            padding: 1rem .5rem .4rem;
+        }
+
+        .skeleton-project-title {
+            width: 64%;
+            height: 16px;
+        }
+
+        .skeleton-project-line {
+            width: 100%;
+            height: 11px;
+            border-radius: 8px;
+        }
+
+        .skeleton-project-line.short {
+            width: 72%;
+        }
+
+        .skeleton-lower {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skeleton-lower-item {
+            height: 74px;
+            border-radius: 16px;
+        }
+
+        .skeleton-awards {
+            display: flex;
+            gap: 1.5rem;
+            overflow: hidden;
+        }
+
+        .skeleton-award {
+            flex: 0 0 calc((100% - 3rem) / 3);
+            padding: .7rem;
+            border: 1px solid var(--line, #2D323D);
+            border-radius: 24px;
+            background: var(--bg, #1C1F26);
+        }
+
+        .skeleton-award-image {
+            aspect-ratio: 4 / 3;
+            border-radius: 17px;
+        }
+
+        .skeleton-award-title {
+            width: 68%;
+            height: 16px;
+            margin-top: 1rem;
+        }
+
+        .skeleton-award-line {
+            width: 48%;
+            height: 11px;
+            margin-top: .7rem;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 50rem) {
+            .skeleton-hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+            }
+
+            .skeleton-photo {
+                width: min(68%, 280px);
+            }
+
+            .skeleton-projects,
+            .skeleton-lower {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .skeleton-project:not(:first-child),
+            .skeleton-lower-item:not(:first-child) {
+                display: none;
+            }
+
+            .skeleton-award {
+                flex-basis: calc((100% - 1.5rem) / 2);
+            }
+        }
+
+        @media (max-width: 36rem) {
+            .skeleton-topbar {
+                margin-bottom: 2rem;
+            }
+
+            .skeleton-nav {
+                display: none;
+            }
+
+            .skeleton-actions {
+                width: 100%;
+            }
+
+            .skeleton-action {
+                width: 50%;
+            }
+
+            .skeleton-award {
+                flex-basis: 86%;
+            }
+
+            .skeleton-award:not(:first-child) {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .skeleton-shape::after {
+                animation: none;
+            }
+        }
+    </style>
+
+    <div class="page-skeleton" id="pageSkeleton" role="status" aria-label="Loading portfolio">
+        <div class="skeleton-layout" aria-hidden="true">
+            <div class="skeleton-topbar">
+                <span class="skeleton-shape skeleton-mark"></span>
+                <span class="skeleton-brand-copy">
+                    <span class="skeleton-shape skeleton-name"></span>
+                    <span class="skeleton-shape skeleton-role"></span>
+                </span>
+                <span class="skeleton-nav">
+                    <span class="skeleton-shape skeleton-nav-item"></span>
+                    <span class="skeleton-shape skeleton-nav-item"></span>
+                    <span class="skeleton-shape skeleton-nav-item"></span>
+                    <span class="skeleton-shape skeleton-nav-item"></span>
+                </span>
+            </div>
+            <div class="skeleton-hero">
+                <div class="skeleton-copy">
+                    <span class="skeleton-shape skeleton-kicker"></span>
+                    <span class="skeleton-shape skeleton-heading"></span>
+                    <span class="skeleton-shape skeleton-line"></span>
+                    <span class="skeleton-shape skeleton-line short"></span>
+                    <span class="skeleton-actions">
+                        <span class="skeleton-shape skeleton-action"></span>
+                        <span class="skeleton-shape skeleton-action"></span>
+                    </span>
+                    <span class="skeleton-chips">
+                        <span class="skeleton-shape skeleton-chip"></span>
+                        <span class="skeleton-shape skeleton-chip"></span>
+                        <span class="skeleton-shape skeleton-chip"></span>
+                    </span>
+                </div>
+                <span class="skeleton-shape skeleton-photo"></span>
+            </div>
+            <div class="skeleton-section">
+                <div class="skeleton-section-heading">
+                    <span class="skeleton-shape skeleton-title"></span>
+                    <span class="skeleton-shape skeleton-subtitle"></span>
+                </div>
+                <div class="skeleton-projects">
+                                            <div class="skeleton-project">
+                            <div class="skeleton-shape skeleton-project-image"></div>
+                            <div class="skeleton-project-lines">
+                                <span class="skeleton-shape skeleton-project-title"></span>
+                                <span class="skeleton-shape skeleton-project-line"></span>
+                                <span class="skeleton-shape skeleton-project-line short"></span>
+                            </div>
+                        </div>
+                                            <div class="skeleton-project">
+                            <div class="skeleton-shape skeleton-project-image"></div>
+                            <div class="skeleton-project-lines">
+                                <span class="skeleton-shape skeleton-project-title"></span>
+                                <span class="skeleton-shape skeleton-project-line"></span>
+                                <span class="skeleton-shape skeleton-project-line short"></span>
+                            </div>
+                        </div>
+                                            <div class="skeleton-project">
+                            <div class="skeleton-shape skeleton-project-image"></div>
+                            <div class="skeleton-project-lines">
+                                <span class="skeleton-shape skeleton-project-title"></span>
+                                <span class="skeleton-shape skeleton-project-line"></span>
+                                <span class="skeleton-shape skeleton-project-line short"></span>
+                            </div>
+                        </div>
+                                    </div>
+                <div class="skeleton-lower">
+                    <span class="skeleton-shape skeleton-lower-item"></span>
+                    <span class="skeleton-shape skeleton-lower-item"></span>
+                    <span class="skeleton-shape skeleton-lower-item"></span>
+                </div>
+            </div>
+            <div class="skeleton-section">
+                <div class="skeleton-section-heading">
+                    <span class="skeleton-shape skeleton-title"></span>
+                    <span class="skeleton-shape skeleton-subtitle"></span>
+                </div>
+                <div class="skeleton-awards">
+                                            <div class="skeleton-award">
+                            <div class="skeleton-shape skeleton-award-image"></div>
+                            <div class="skeleton-shape skeleton-award-title"></div>
+                            <div class="skeleton-shape skeleton-award-line"></div>
+                        </div>
+                                            <div class="skeleton-award">
+                            <div class="skeleton-shape skeleton-award-image"></div>
+                            <div class="skeleton-shape skeleton-award-title"></div>
+                            <div class="skeleton-shape skeleton-award-line"></div>
+                        </div>
+                                            <div class="skeleton-award">
+                            <div class="skeleton-shape skeleton-award-image"></div>
+                            <div class="skeleton-shape skeleton-award-title"></div>
+                            <div class="skeleton-shape skeleton-award-line"></div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+    <noscript><style>.page-skeleton{display:none!important}</style></noscript>
+
+    <script>
+        (() => {
+            const pageSkeleton = document.getElementById('pageSkeleton');
+            const skeletonStartedAt = performance.now();
+            let dismissalScheduled = false;
+
+            document.documentElement.classList.add('page-loading');
+
+            function dismissPageSkeleton() {
+                if (dismissalScheduled) {
+                    return;
+                }
+
+                dismissalScheduled = true;
+                const minimumVisibleMs = 350;
+                const remainingMs = Math.max(0, minimumVisibleMs - (performance.now() - skeletonStartedAt));
+
+                window.setTimeout(() => {
+                    pageSkeleton.classList.add('is-hidden');
+                    pageSkeleton.setAttribute('aria-hidden', 'true');
+                    document.documentElement.classList.remove('page-loading');
+                }, remainingMs);
+            }
+
+            if (document.readyState === 'complete') {
+                dismissPageSkeleton();
+            } else {
+                window.addEventListener('load', dismissPageSkeleton, { once: true });
+            }
+
+            window.setTimeout(dismissPageSkeleton, 3500);
+        })();
+    </script>
+<a class="skip" href="#projects">Skip to my work</a>
+
+<header class="bar">
+    <div class="wrap">
+        <a class="brand" href="#top" aria-label="Von Cedric P. Miranda portfolio home">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-copy">
+                <strong>Von Cedric P. Miranda</strong>
+                <small>Web developer · IT student</small>
+            </span>
+        </a>
+        <nav aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+            <a href="#awards">Awards</a>
+            <a class="cta" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" id="heroDeco">
+        <defs><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#2B303B"/></pattern></defs>
+        <rect width="1200" height="640" fill="url(#dots)"/>
+        <g class="rings" fill="none" stroke="#262B36" stroke-width="2">
+          <circle cx="930" cy="330" r="150"/><circle cx="930" cy="330" r="230" stroke-dasharray="6 14"/><circle cx="930" cy="330" r="320"/><circle cx="930" cy="330" r="420" stroke-dasharray="2 12"/>
+        </g>
+        <g fill="none" stroke="#2D3340" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M0 36 H220 L258 66 H470 L500 36 H650"/>
+        </g>
+        <g fill="#2F6BE0" opacity=".85"><circle class="pulse" cx="650" cy="36" r="6"/></g>
+        <g fill="#363C4A"><circle cx="220" cy="36" r="5"/><circle cx="470" cy="66" r="5"/></g>
+      </svg>
+      <canvas id="fx"></canvas>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Web developer · IT student</p>
+        <span class="availability">Open to internships, collaborations, and projects</span>
+        <h1 id="hero-title">Building practical digital solutions for real-world problems.</h1>
+        <p class="lede">I develop websites and web-based systems that help organizations manage information, simplify workflows, and improve everyday operations.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+                      <span class="btn resume-placeholder" aria-disabled="true" title="Add your resume at public/files/resume.pdf">Resume coming soon <span aria-hidden="true">↓</span></span>
+                    <a class="btn" href="#contact">Contact me</a>
+        </div>
+        <ul class="areas" aria-label="Areas of work">
+          <li>Websites and portals</li>
+          <li>Business systems</li>
+          <li>Education technology</li>
+        </ul>
+      </div>
+
+      <figure class="portrait">
+        <div class="frame">
+          <div class="photo">
+                          <div class="ph">
+                <svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="44" fill="#2D323D"/><path d="M14 250c0-58 38-92 86-92s86 34 86 92z" fill="#2D323D"/></svg>
+                <span><b>Professional portrait coming soon</b><br>Add a portrait at public/images/portrait.jpg.</span>
+              </div>
+                        <div class="namechip"><b>Von Cedric P. Miranda</b><span>Web developer · IT student</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="projects-title">Selected projects</h2>
+        <p>Explore the challenge, contribution, outcome, and available project imagery.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by type"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="track" id="grid">
+                      <button
+    class="card"
+    type="button"
+    data-id="balitours"
+    data-cat="web"
+    data-title="Balitours"
+    role="group"
+    aria-roledescription="slide"
+    aria-label="Balitours"
+>
+    <span class="media">
+                                    <img src="/images/Balitours/landing page.PNG" alt="Balitours landing page" loading="lazy">
+                                </span>
+    <span class="card-body">
+        <h3>Balitours</h3>
+        <span class="project-category">Tourism platform <span aria-hidden="true">·</span> Front-End Development · Web Security</span>
+        <p>A web-based tourism platform showcasing Balingasag destinations and travel information through an intuitive, responsive visitor experience.</p>
+        <span class="tag-caption">Technology stack</span>
+        <ul class="tags">
+                            <li>Laravel</li>
+                            <li>React</li>
+                            <li>JavaScript</li>
+                            <li>Tailwind CSS</li>
+                    </ul>
+        <span class="more">View project <span aria-hidden="true">↗</span></span>
+    </span>
+</button>
+                      <button
+    class="card"
+    type="button"
+    data-id="animal-bite"
+    data-cat="sys"
+    data-title="Animal Bite Treatment Center Management System"
+    role="group"
+    aria-roledescription="slide"
+    aria-label="Animal Bite Treatment Center Management System"
+>
+    <span class="media">
+                    <span class="project-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>Project screenshots coming soon</span>
+            </span>
+                    </span>
+    <span class="card-body">
+        <h3>Animal Bite Treatment Center Management System</h3>
+        <span class="project-category">Healthcare information system <span aria-hidden="true">·</span> System analysis · Front-end development</span>
+        <p>A client-centered healthcare system designed around an Animal Bite Treatment Center’s real workflow for managing patient records, treatment details, and follow-up visits.</p>
+        <span class="tag-caption">Technology stack</span>
+        <ul class="tags">
+                            <li>Next.js</li>
+                            <li>Tailwind CSS</li>
+                            <li>Geospatial Mapping</li>
+                            <li>SMS Integration</li>
+                    </ul>
+        <span class="more">View project <span aria-hidden="true">↗</span></span>
+    </span>
+</button>
+                      <button
+    class="card"
+    type="button"
+    data-id="ems-hardware"
+    data-cat="sys"
+    data-title="EMS Hardware"
+    role="group"
+    aria-roledescription="slide"
+    aria-label="EMS Hardware"
+>
+    <span class="media">
+                    <span class="project-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>Project screenshots coming soon</span>
+            </span>
+                    </span>
+    <span class="card-body">
+        <h3>EMS Hardware</h3>
+        <span class="project-category">Hardware management <span aria-hidden="true">·</span> System development</span>
+        <p>A hardware-focused EMS project.</p>
+        <span class="tag-caption">Project focus</span>
+        <ul class="tags">
+                            <li>Hardware</li>
+                            <li>Records</li>
+                            <li>Web application</li>
+                    </ul>
+        <span class="more">View project <span aria-hidden="true">↗</span></span>
+    </span>
+</button>
+                      <button
+    class="card"
+    type="button"
+    data-id="jhs-grading-portal"
+    data-cat="web"
+    data-title="JHS Grading Portal"
+    role="group"
+    aria-roledescription="slide"
+    aria-label="JHS Grading Portal"
+>
+    <span class="media">
+                    <span class="project-placeholder">
+                <span class="placeholder-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>Project screenshots coming soon</span>
+            </span>
+                    </span>
+    <span class="card-body">
+        <h3>JHS Grading Portal</h3>
+        <span class="project-category">Education portal <span aria-hidden="true">·</span> Portal development</span>
+        <p>A grading portal for junior high school records.</p>
+        <span class="tag-caption">Project focus</span>
+        <ul class="tags">
+                            <li>Grade records</li>
+                            <li>School portal</li>
+                            <li>Web application</li>
+                    </ul>
+        <span class="more">View project <span aria-hidden="true">↗</span></span>
+    </span>
+</button>
+                  </div>
+        <div class="car-ctl" id="ctl">
+          <button class="arrow" id="cPrev" type="button" aria-label="Previous projects">←</button>
+          <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+          <button class="arrow" id="cNext" type="button" aria-label="Next projects">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-title">Services</h2>
+        <p>Web development focused on clear interfaces and useful day-to-day workflows.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2"/><path d="M11 27h10M16 22v5"/></svg>
+          <h3>Websites and portals</h3>
+          <p>Responsive websites that make information easy to find and use.</p>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>JavaScript</li></ul>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M10.5 16.5l4 4 7-8"/></svg>
+          <h3>Custom web systems</h3>
+          <p>Purpose-built applications for managing records, tasks, and information.</p>
+          <ul class="tags"><li>Workflows</li><li>Case records</li><li>Portals</li></ul>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M12 15l3 3 5-6"/></svg>
+          <h3>Database design &amp; management</h3>
+          <p>Organized data structures that help applications keep information clear and dependable.</p>
+          <ul class="tags"><li>MySQL</li><li>PHP</li><li>Data workflows</li></ul>
+        </article>
+        <article class="svc">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24"/><rect x="7" y="16" width="5" height="9"/><rect x="14" y="10" width="5" height="15"/><rect x="21" y="5" width="5" height="20"/></svg>
+          <h3>UI/UX and prototyping</h3>
+          <p>Clear screens and practical flows that help people complete everyday tasks.</p>
+          <ul class="tags"><li>Responsive design</li><li>Forms</li><li>Accessibility</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="skills-title">Technical skills</h2>
+        <p>Tools I use to build websites and practical web applications.</p>
+      </div>
+      <div class="skills">
+        <div class="skill">Laravel<span>Web application framework</span></div>
+        <div class="skill">PHP<span>Backend development</span></div>
+        <div class="skill">MySQL<span>Relational databases</span></div>
+        <div class="skill">JavaScript<span>Interactive interfaces</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="text">
+        <h2 id="about-title">About</h2>
+        <p>I’m an IT student and web developer who enjoys turning everyday challenges into practical digital solutions.</p>
+        <p>My projects include a tourism website, an animal bite system, EMS hardware, and a junior high school grading portal. I focus on clear interfaces, useful workflows, and organized information.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Specialty</dt><dd>Web development</dd></div>
+        <div><dt>Project focus</dt><dd>Systems and portals</dd></div>
+        <div><dt>Tools</dt><dd>PHP, Laravel, JavaScript</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="awards" aria-labelledby="awards-title">
+    <div class="wrap">
+        <div class="head">
+            <h2 id="awards-title">Awards &amp; Certificates</h2>
+            <p>Certifications, achievements, and recognition.</p>
+        </div>
+
+                    <div class="awards-empty">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M12 5h16l9 9v29H12V5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M28 5v10h9M18 25h13M18 32h13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="m18 18 2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p>Certificates and other achievements will be featured here.</p>
+            </div>
+            </div>
+</section>
+  <section class="block" id="contact" aria-labelledby="contact-title" style="padding-top:0">
+    <div class="wrap">
+        <div class="contact">
+            <div class="left">
+                <p class="eyebrow">Let’s work together</p>
+                <h2 id="contact-title">Have a project in mind?</h2>
+                <p>Whether you need a website, a practical web system, or want to collaborate, I’d be happy to hear from you.</p>
+                <a class="email-link" href="mailto:voncedricmiranda@gmail.com">voncedricmiranda@gmail.com <span aria-hidden="true">↗</span></a>
+                <p class="contact-note">Available for freelance work, internships, collaborations, and project opportunities.</p>
+            </div>
+            <div class="contact-form">
+                <p>Click below to open your email app and send me a message directly.</p>
+                <a class="btn primary" href="mailto:voncedricmiranda@gmail.com?subject=Portfolio%20inquiry">
+                    Email me <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="copyright-year">2026</span> Von Cedric P. Miranda</span><span>Web developer portfolio</span></div>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+  <span aria-hidden="true">↑</span>
+</button>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="dClose" type="button" aria-label="Close project">✕</button>
+  <div class="dlg">
+    <div class="viewer">
+      <div class="big" id="dStage"></div>
+      <div class="thumbs" id="dThumbs" role="group" aria-label="Screenshots and videos"></div>
+      <button class="btn viewer-toggle" id="dViewToggle" type="button" aria-pressed="false">Expand image</button>
+    </div>
+    <div class="info">
+      <h3 id="dTitle"></h3>
+      <div><h4>Category &amp; role</h4><p id="dRole"></p></div>
+      <div><h4>The challenge</h4><p id="dProblem"></p></div>
+      <div><h4>My contribution</h4><p id="dDid"></p></div>
+      <div><h4>The outcome</h4><p id="dResult"></p></div>
+      <div><h4 id="dToolsHeading">Project focus</h4><ul class="tags" id="dTools"></ul></div>
+      <a class="btn live-link" id="dLiveLink" target="_blank" rel="noopener noreferrer" hidden>
+        Visit live site <span aria-hidden="true">↗</span>
+      </a>
+      <div class="dlg-nav">
+        <button class="btn" id="dPrev" type="button">← Previous project</button>
+        <button class="btn" id="dNext" type="button">Next project →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+    window.portfolioProjects = [{"id":"balitours","cat":"web","title":"Balitours","category":"Tourism platform","role":"Front-End Development · Web Security","url":"https://balitours.pazmelon.com","summary":"A web-based tourism platform showcasing Balingasag destinations and travel information through an intuitive, responsive visitor experience.","problem":"Visitors need a centralized, user-friendly way to explore local destinations and access practical travel information. The project also applied OWASP-based penetration testing, with our team serving as the Blue Team (Defenders) to evaluate reported vulnerabilities and strengthen the platform.","did":"Served primarily as a Front-End Developer, building and refining the interface, visual components, navigation, and interactive elements. Focused on usability, accessibility, and consistent responsive layouts. As part of the Blue Team (Defenders), reviewed, validated, and analyzed reported penetration-testing findings and helped implement security improvements.","result":"Delivered a functional tourism platform for exploring Balingasag while contributing to stronger defensive security. The project provided practical experience in front-end engineering, collaborative development, web application security, and vulnerability remediation.","tools":["Tourism website","Destination discovery","Travel information"],"stack":["Laravel","React","JavaScript","Tailwind CSS"],"media":[{"type":"image","src":"/images/Balitours/landing page.PNG","alt":"Balitours landing page"},{"type":"image","src":"/images/Balitours/Section 1.PNG","alt":"Balitours Balingasag overview section"},{"type":"image","src":"/images/Balitours/section 2.PNG","alt":"Balitours attractions and travel information section"},{"type":"image","src":"/images/Balitours/section 3.PNG","alt":"Balitours assistance and footer section"}]},{"id":"animal-bite","cat":"sys","title":"Animal Bite Treatment Center Management System","category":"Healthcare information system","role":"System analysis · Front-end development","summary":"A client-centered healthcare system designed around an Animal Bite Treatment Center’s real workflow for managing patient records, treatment details, and follow-up visits.","problem":"The center needed a practical, organized way to manage patient information and treatment processes. Requirements and features were shaped around its actual operational needs.","did":"Served as the System Analyst and Front-End Developer, participating in requirements gathering and workflow analysis, translating client needs into functional specifications, and helping develop an accessible interface. The system organizes case and treatment workflows and incorporates geospatial mapping and SMS integration. I prioritized functionality based on actual client needs rather than adding features solely for technical complexity.","result":"The project demonstrated how client collaboration and system analysis can turn operational challenges into practical software. It received Best Capstone Project recognition for addressing the client’s actual problems, while I received the Best System Analyst award for analyzing requirements and translating client needs into appropriate system functionality.","tools":["Client-centered analysis","Healthcare case management","Geospatial mapping","SMS communication"],"stack":["Next.js","Tailwind CSS","Geospatial Mapping","SMS Integration"],"media":[]},{"id":"ems-hardware","cat":"sys","title":"EMS Hardware","category":"Hardware management","role":"System development","summary":"A hardware-focused EMS project.","problem":"Hardware information and status need to be easy to keep track of.","did":"Created a focused project experience for viewing hardware information.","result":"Hardware details are easier to find and review.","tools":["Hardware","Records","Web application"],"stack":[],"media":[]},{"id":"jhs-grading-portal","cat":"web","title":"JHS Grading Portal","category":"Education portal","role":"Portal development","summary":"A grading portal for junior high school records.","problem":"Grade information needs a clear, organized place for teachers and students.","did":"Designed a portal focused on entering and reviewing school grading information.","result":"School grade records can be reviewed in one organized portal.","tools":["Grade records","School portal","Web application"],"stack":[],"media":[]}];
+
+    const projectDialog = document.querySelector('#dlg');
+    const projectImageStage = document.querySelector('#dStage');
+    const projectViewToggle = document.querySelector('#dViewToggle');
+
+    function toggleProjectImageView() {
+        const isExpanded = projectDialog.classList.toggle('image-expanded');
+
+        projectViewToggle.setAttribute('aria-pressed', String(isExpanded));
+        projectViewToggle.textContent = isExpanded ? 'Show project details' : 'Expand image';
+        projectImageStage.querySelectorAll('img').forEach((image) => {
+            image.setAttribute('aria-pressed', String(isExpanded));
+        });
+    }
+
+    function makeProjectImagesKeyboardAccessible() {
+        projectImageStage.querySelectorAll('img').forEach((image) => {
+            image.tabIndex = 0;
+            image.setAttribute('role', 'button');
+            image.setAttribute('aria-label', 'Expand project image');
+            image.setAttribute('aria-pressed', String(projectDialog.classList.contains('image-expanded')));
+        });
+    }
+
+    new MutationObserver(makeProjectImagesKeyboardAccessible).observe(projectImageStage, {
+        childList: true,
+        subtree: true,
+    });
+
+    projectImageStage.addEventListener('click', (event) => {
+        if (event.target.closest('img')) {
+            toggleProjectImageView();
+        }
+    });
+
+    projectImageStage.addEventListener('keydown', (event) => {
+        if (!event.target.matches('img') || !['Enter', ' '].includes(event.key)) {
+            return;
+        }
+
+        event.preventDefault();
+        toggleProjectImageView();
+    });
+
+    projectViewToggle.addEventListener('click', toggleProjectImageView);
+    projectDialog.addEventListener('close', () => {
+        projectDialog.classList.remove('image-expanded');
+        projectViewToggle.setAttribute('aria-pressed', 'false');
+        projectViewToggle.textContent = 'Expand image';
+    });
+</script>
+
+</body>
+</html>

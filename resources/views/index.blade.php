@@ -10,6 +10,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 @vite(['resources/css/portfolio.css', 'resources/js/portfolio.js'])
+<style>
+#dStage img{cursor:zoom-in}
+#dlg.image-expanded{width:min(70rem,calc(100% - 24px))}
+#dlg.image-expanded .dlg{grid-template-columns:minmax(0,1fr)}
+#dlg.image-expanded .info{display:none}
+#dlg.image-expanded .big{aspect-ratio:16/9;max-height:65vh}
+#dlg.image-expanded .big img{cursor:zoom-out}
+</style>
 
 </head>
 <body>
@@ -171,7 +179,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© {{ now()->year }} Von Cedric P. Miranda</span><span>Web developer portfolio</span></div>
+  <div class="wrap"><span>© <span id="copyright-year">{{ now()->year }}</span> Von Cedric P. Miranda</span><span>Web developer portfolio</span></div>
 </footer>
 
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
@@ -184,6 +192,7 @@
     <div class="viewer">
       <div class="big" id="dStage"></div>
       <div class="thumbs" id="dThumbs" role="group" aria-label="Screenshots and videos"></div>
+      <button class="btn viewer-toggle" id="dViewToggle" type="button" aria-pressed="false">Expand image</button>
     </div>
     <div class="info">
       <h3 id="dTitle"></h3>
@@ -205,6 +214,56 @@
 
 <script>
     window.portfolioProjects = {{ Illuminate\Support\Js::from($projects) }};
+
+    const projectDialog = document.querySelector('#dlg');
+    const projectImageStage = document.querySelector('#dStage');
+    const projectViewToggle = document.querySelector('#dViewToggle');
+
+    function toggleProjectImageView() {
+        const isExpanded = projectDialog.classList.toggle('image-expanded');
+
+        projectViewToggle.setAttribute('aria-pressed', String(isExpanded));
+        projectViewToggle.textContent = isExpanded ? 'Show project details' : 'Expand image';
+        projectImageStage.querySelectorAll('img').forEach((image) => {
+            image.setAttribute('aria-pressed', String(isExpanded));
+        });
+    }
+
+    function makeProjectImagesKeyboardAccessible() {
+        projectImageStage.querySelectorAll('img').forEach((image) => {
+            image.tabIndex = 0;
+            image.setAttribute('role', 'button');
+            image.setAttribute('aria-label', 'Expand project image');
+            image.setAttribute('aria-pressed', String(projectDialog.classList.contains('image-expanded')));
+        });
+    }
+
+    new MutationObserver(makeProjectImagesKeyboardAccessible).observe(projectImageStage, {
+        childList: true,
+        subtree: true,
+    });
+
+    projectImageStage.addEventListener('click', (event) => {
+        if (event.target.closest('img')) {
+            toggleProjectImageView();
+        }
+    });
+
+    projectImageStage.addEventListener('keydown', (event) => {
+        if (!event.target.matches('img') || !['Enter', ' '].includes(event.key)) {
+            return;
+        }
+
+        event.preventDefault();
+        toggleProjectImageView();
+    });
+
+    projectViewToggle.addEventListener('click', toggleProjectImageView);
+    projectDialog.addEventListener('close', () => {
+        projectDialog.classList.remove('image-expanded');
+        projectViewToggle.setAttribute('aria-pressed', 'false');
+        projectViewToggle.textContent = 'Expand image';
+    });
 </script>
 
 </body>

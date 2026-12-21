@@ -8,17 +8,14 @@ use Tests\TestCase;
 
 class ContactMessageTest extends TestCase
 {
-    public function test_homepage_displays_the_contact_form(): void
+    public function test_homepage_displays_a_mailto_contact_action_instead_of_a_server_form(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('What can I help you with?');
-        $response->assertSee('name="message"', false);
-        $response->assertSee('placeholder="Enter your name"', false);
-        $response->assertSee('placeholder="you@example.com"', false);
-        $response->assertSee('placeholder="Tell me about your project or opportunity..."', false);
-        $response->assertSee('Send message');
+        $response->assertSee('mailto:voncedricmiranda@gmail.com?subject=Portfolio%20inquiry', false);
+        $response->assertSee('Email me');
+        $response->assertDontSee('<form class="contact-form"', false);
         $response->assertSee('Contact me');
     }
 
