@@ -28,7 +28,7 @@
           <circle cx="930" cy="330" r="150"/><circle cx="930" cy="330" r="230" stroke-dasharray="6 14"/><circle cx="930" cy="330" r="320"/><circle cx="930" cy="330" r="420" stroke-dasharray="2 12"/>
         </g>
         <g fill="none" stroke="#2D3340" stroke-width="2.5" stroke-linejoin="round">
-          <path d="M0 36 H220 L258 66 H470 L500 36 H650"/>
+          <path d="M0 36 H220 L258 66 H470 L500 36 H650"/>  
         </g>
         <g fill="#2F6BE0" opacity=".85"><circle class="pulse" cx="650" cy="36" r="6"/></g>
         <g fill="#363C4A"><circle cx="220" cy="36" r="5"/><circle cx="470" cy="66" r="5"/></g>
